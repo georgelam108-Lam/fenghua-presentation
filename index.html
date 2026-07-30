@@ -2,17 +2,26 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>以实干为笔，在丰华热土作答"十五五"</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ===========================================
    VIEWPORT FITTING: MANDATORY BASE STYLES
    =========================================== */
-html, body { height: 100%; overflow-x: hidden; }
-html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
 
 .slide {
     width: 100vw;
@@ -33,891 +42,749 @@ html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
     max-height: 100%;
     overflow: hidden;
     padding: var(--slide-padding);
+    position: relative;
+    z-index: 2;
 }
 
 :root {
     --title-size: clamp(1.5rem, 5vw, 4rem);
     --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
-    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
     --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
     --small-size: clamp(0.65rem, 1vw, 0.875rem);
     --slide-padding: clamp(1rem, 4vw, 4rem);
     --content-gap: clamp(0.5rem, 2vw, 2rem);
-    --element-gap: clamp(0.25rem, 1vw, 1rem);
+
+    /* Dark Botanical palette */
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #161616;
+    --text-primary: #e8e4df;
+    --text-secondary: #9a9590;
+    --text-muted: #5a5755;
+    --accent-warm: #d4a574;
+    --accent-pink: #e8b4b8;
+    --accent-gold: #c9b896;
+    --accent-terracotta: #c98a6a;
+    --border-light: rgba(232, 228, 223, 0.08);
+    --border-medium: rgba(232, 228, 223, 0.15);
 }
 
-.card, .container, .content-box {
-    max-width: min(90vw, 1000px);
-    max-height: min(80vh, 700px);
+* {
+    box-sizing: border-box;
 }
 
-.feature-list, .bullet-list { gap: clamp(0.4rem, 1vh, 1rem); }
-.feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.4; }
+/* ===========================================
+   ABSTRACT DECORATIVE SHAPES
+   =========================================== */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
 
-.grid {
+.blob-1 {
+    width: clamp(300px, 40vw, 600px);
+    height: clamp(300px, 40vw, 600px);
+    background: radial-gradient(circle, #d4a574, transparent);
+    top: -20%;
+    right: -10%;
+}
+
+.blob-2 {
+    width: clamp(200px, 25vw, 400px);
+    height: clamp(200px, 25vw, 400px);
+    background: radial-gradient(circle, #e8b4b8, transparent);
+    bottom: -15%;
+    left: -10%;
+    opacity: 0.1;
+}
+
+.blob-3 {
+    width: clamp(150px, 20vw, 300px);
+    height: clamp(150px, 20vw, 300px);
+    background: radial-gradient(circle, #c9b896, transparent);
+    top: 40%;
+    right: -5%;
+    opacity: 0.08;
+}
+
+.accent-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--border-medium);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.accent-line {
+    position: absolute;
+    background: var(--accent-warm);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.accent-line-vertical {
+    width: 1px;
+    height: clamp(60px, 8vh, 120px);
+    left: var(--slide-padding);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.accent-line-horizontal {
+    height: 1px;
+    width: clamp(40px, 5vw, 80px);
+    top: var(--slide-padding);
+    right: calc(var(--slide-padding) + 2rem);
+}
+
+/* ===========================================
+   TYPOGRAPHY
+   =========================================== */
+body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant', serif;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: var(--title-size);
+    letter-spacing: 0.02em;
+}
+
+h2 {
+    font-size: var(--h2-size);
+    letter-spacing: 0.01em;
+}
+
+p, li {
+    font-size: var(--body-size);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ===========================================
+   SLIDE 1: TITLE
+   =========================================== */
+.slide-title {
+    background: var(--bg-primary);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.slide-title .title-main {
+    font-family: 'Cormorant', serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 5.5vw, 4.5rem);
+    color: var(--text-primary);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+
+.slide-title .title-ornament {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(0.8rem, 1.6vw, 1.4rem);
+    color: var(--accent-warm);
+    margin-bottom: clamp(1.5rem, 4vh, 3rem);
+    letter-spacing: 0.15em;
+}
+
+.slide-title .title-sub {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.75rem, 1.2vw, 1rem);
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.slide-title .accent-line-horizontal {
+    position: absolute;
+    height: 1px;
+    width: clamp(60px, 8vw, 120px);
+    background: var(--accent-warm);
+    opacity: 0.4;
+    top: calc(var(--slide-padding) + 1rem);
+    right: calc(var(--slide-padding) + 1rem);
+}
+
+/* ===========================================
+   SLIDE 2+: CONTENT
+   =========================================== */
+.slide-content .slide-number {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
+    color: var(--accent-warm);
+    letter-spacing: 0.1em;
+    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.slide-content .section-title {
+    font-family: 'Cormorant', serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 3.5vw, 2.8rem);
+    color: var(--text-primary);
+    margin-bottom: clamp(0.5rem, 1.5vh, 1.25rem);
+    line-height: 1.15;
+}
+
+.slide-content .section-subtitle {
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(0.75rem, 1.3vw, 1.1rem);
+    color: var(--accent-warm);
+    margin-bottom: clamp(1rem, 3vh, 2rem);
+    opacity: 0.8;
+}
+
+/* Bullet list */
+.bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.4rem, 1.2vh, 0.9rem);
+}
+
+.bullets li {
+    position: relative;
+    padding-left: clamp(1.2rem, 2vw, 1.8rem);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: clamp(0.45rem, 0.7vw, 0.6rem);
+    width: clamp(5px, 0.5vw, 8px);
+    height: clamp(5px, 0.5vw, 8px);
+    background: var(--accent-warm);
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.bullets li strong {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* ===========================================
+   GRID LAYOUT
+   =========================================== */
+.grid-2 {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-    gap: clamp(0.5rem, 1.5vw, 1rem);
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
 }
 
-img, .image-container {
-    max-width: 100%;
-    max-height: min(50vh, 400px);
-    object-fit: contain;
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
 }
 
+@media (max-width: 700px) {
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: clamp(0.75rem, 1.5vw, 1.5rem);
+    transition: border-color 0.3s;
+}
+
+.card:hover {
+    border-color: var(--accent-warm);
+}
+
+.card h3 {
+    font-family: 'Cormorant', serif;
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2vw, 1.6rem);
+    color: var(--text-primary);
+    margin-bottom: clamp(0.3rem, 0.8vh, 0.6rem);
+    letter-spacing: 0.02em;
+}
+
+.card p {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.card .card-number {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(0.6rem, 0.9vw, 0.8rem);
+    color: var(--accent-warm);
+    opacity: 0.6;
+    margin-bottom: clamp(0.2rem, 0.5vh, 0.4rem);
+    display: block;
+}
+
+/* ===========================================
+   QUOTE SLIDE
+   =========================================== */
+.quote-slide {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.quote-text {
+    font-family: 'Cormorant', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 3.5vw, 2.8rem);
+    color: var(--text-primary);
+    line-height: 1.3;
+    max-width: min(85vw, 900px);
+    margin: 0 auto clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.quote-attribution {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(0.65rem, 1vw, 0.9rem);
+    color: var(--text-secondary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.quote-ornament {
+    font-family: 'Cormorant', serif;
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: var(--accent-warm);
+    opacity: 0.2;
+    line-height: 0.5;
+    margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+/* ===========================================
+   NAVIGATION
+   =========================================== */
+.nav-dots {
+    position: fixed;
+    right: clamp(0.75rem, 1.5vw, 1.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 0.6vh, 10px);
+    z-index: 100;
+}
+
+.nav-dot {
+    width: clamp(6px, 0.6vh, 8px);
+    height: clamp(6px, 0.6vh, 8px);
+    border-radius: 50%;
+    background: var(--text-muted);
+    opacity: 0.3;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.nav-dot.active {
+    opacity: 1;
+    background: var(--accent-warm);
+    transform: scale(1.4);
+}
+
+.nav-dot:hover {
+    opacity: 0.6;
+}
+
+.keyboard-hint {
+    position: fixed;
+    bottom: clamp(0.75rem, 2vh, 1.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: clamp(0.5rem, 0.7vw, 0.7rem);
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    opacity: 0.4;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* ===========================================
+   SECTION DIVIDER
+   =========================================== */
+.section-divider {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.section-divider .divider-number {
+    font-family: 'Cormorant', serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 10vw, 8rem);
+    color: var(--accent-warm);
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+.section-divider .divider-title {
+    font-family: 'Cormorant', serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 3vw, 2.5rem);
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS - Height-based
+   =========================================== */
 @media (max-height: 700px) {
     :root {
         --slide-padding: clamp(0.75rem, 3vw, 2rem);
         --content-gap: clamp(0.4rem, 1.5vw, 1rem);
         --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
-        --h2-size: clamp(1rem, 3vw, 1.75rem);
     }
 }
+
 @media (max-height: 600px) {
     :root {
         --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
-        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
         --title-size: clamp(1.1rem, 4vw, 2rem);
         --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
     }
-    .nav-dots, .keyboard-hint, .decorative { display: none; }
+    .nav-dots, .keyboard-hint, .blob, .accent-circle {
+        display: none;
+    }
 }
+
 @media (max-height: 500px) {
     :root {
         --slide-padding: clamp(0.4rem, 2vw, 1rem);
         --title-size: clamp(1rem, 3.5vw, 1.5rem);
-        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
         --body-size: clamp(0.65rem, 1vw, 0.85rem);
+        --h2-size: clamp(1rem, 3vw, 1.5rem);
+    }
+    .slide-title .title-ornament {
+        display: none;
     }
 }
+
 @media (max-width: 600px) {
-    :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
-    .grid { grid-template-columns: 1fr; }
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+    }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
-    html { scroll-behavior: auto; }
-}
-
-/* ===========================================
-   SWISS MODERN — THEME STYLES
-   =========================================== */
-:root {
-    --swiss-white: #ffffff;
-    --swiss-black: #000000;
-    --swiss-red: #ff3300;
-    --swiss-gray: #f2f2f2;
-    --swiss-darkgray: #888888;
-    --swiss-lightgray: #e8e8e8;
-    --font-display: 'Archivo', sans-serif;
-    --font-body: 'Nunito', sans-serif;
-    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
-    --duration-normal: 0.6s;
-}
-
-/* Progress bar */
-.progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    background: var(--swiss-red);
-    z-index: 9999;
-    transition: width 0.3s var(--ease-out-expo);
-}
-
-/* Navigation dots */
-.nav-dots {
-    position: fixed;
-    right: 24px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 999;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.nav-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--swiss-darkgray);
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s var(--ease-out-expo);
-    opacity: 0.4;
-}
-.nav-dot.active {
-    background: var(--swiss-red);
-    opacity: 1;
-    transform: scale(1.4);
-}
-
-/* Swiss grid lines - decorative */
-.grid-line-h {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: rgba(0,0,0,0.04);
-}
-.grid-line-v {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: rgba(0,0,0,0.04);
-}
-
-/* Red accent bar */
-.accent-bar {
-    width: 60px;
-    height: 4px;
-    background: var(--swiss-red);
-    margin-bottom: clamp(0.5rem, 1.5vw, 1.5rem);
-}
-
-/* ===========================================
-   ANIMATIONS
-   =========================================== */
-.reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity var(--duration-normal) var(--ease-out-expo),
-                transform var(--duration-normal) var(--ease-out-expo);
-}
-.slide.visible .reveal { opacity: 1; transform: translateY(0); }
-
-.slide.visible .reveal-d1 { transition-delay: 0.1s; }
-.slide.visible .reveal-d2 { transition-delay: 0.2s; }
-.slide.visible .reveal-d3 { transition-delay: 0.3s; }
-.slide.visible .reveal-d4 { transition-delay: 0.4s; }
-.slide.visible .reveal-d5 { transition-delay: 0.5s; }
-.slide.visible .reveal-d6 { transition-delay: 0.6s; }
-
-/* Scale in for feature cards */
-.reveal-scale {
-    opacity: 0;
-    transform: scale(0.92);
-    transition: opacity var(--duration-normal) var(--ease-out-expo),
-                transform var(--duration-normal) var(--ease-out-expo);
-}
-.slide.visible .reveal-scale { opacity: 1; transform: scale(1); }
-
-/* ===========================================
-   SLIDE-SPECIFIC STYLES
-   =========================================== */
-
-/* --- Slide 1: Title --- */
-.slide-title {
-    background: var(--swiss-white);
-}
-.slide-title .title-block {
-    position: relative;
-}
-.slide-title .title-number {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(4rem, 12vw, 10rem);
-    color: var(--swiss-black);
-    opacity: 0.04;
-    position: absolute;
-    top: clamp(-3rem, -8vw, -6rem);
-    right: 0;
-    line-height: 1;
-    user-select: none;
-}
-.slide-title h1 {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: var(--title-size);
-    color: var(--swiss-black);
-    line-height: 1.15;
-    max-width: 12em;
-}
-.slide-title .subtitle {
-    font-family: var(--font-body);
-    font-size: clamp(0.9rem, 1.8vw, 1.25rem);
-    font-weight: 400;
-    color: var(--swiss-darkgray);
-    margin-top: var(--element-gap);
-    letter-spacing: 0.05em;
-}
-.slide-title .speaker {
-    font-family: var(--font-body);
-    font-size: clamp(0.8rem, 1.5vw, 1rem);
-    font-weight: 600;
-    color: var(--swiss-red);
-    margin-top: clamp(1rem, 2vw, 2rem);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-.slide-title .deco-rect {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: clamp(80px, 15vw, 200px);
-    height: clamp(80px, 15vw, 200px);
-    border: 2px solid var(--swiss-red);
-    opacity: 0.15;
-}
-
-/* --- Slide: Section --- */
-.slide-section {
-    background: var(--swiss-black);
-    color: var(--swiss-white);
-}
-.slide-section .section-num {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(3rem, 8vw, 6rem);
-    color: var(--swiss-red);
-    line-height: 1;
-    margin-bottom: var(--element-gap);
-}
-.slide-section h2 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: var(--h2-size);
-    color: var(--swiss-white);
-    line-height: 1.2;
-}
-.slide-section .section-sub {
-    font-family: var(--font-body);
-    font-size: var(--body-size);
-    font-weight: 300;
-    color: rgba(255,255,255,0.6);
-    margin-top: var(--element-gap);
-    max-width: 32em;
-}
-.slide-section .deco-line {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--swiss-red);
-}
-
-/* --- Slide: Content --- */
-.slide-content-page {
-    background: var(--swiss-white);
-}
-.slide-content-page h2 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: var(--h2-size);
-    color: var(--swiss-black);
-    margin-bottom: var(--content-gap);
-    line-height: 1.2;
-}
-.slide-content-page .content-body {
-    font-family: var(--font-body);
-    font-size: var(--body-size);
-    color: #333;
-    line-height: 1.6;
-    max-width: 40em;
-}
-.slide-content-page .content-body p {
-    margin-bottom: var(--element-gap);
-}
-.slide-content-page .highlight-red {
-    color: var(--swiss-red);
-    font-weight: 700;
-}
-
-/* Feature cards */
-.feature-card {
-    background: var(--swiss-gray);
-    padding: clamp(0.8rem, 1.5vw, 1.5rem);
-    border-radius: 0;
-    position: relative;
-    border-left: 3px solid var(--swiss-red);
-}
-.feature-card .card-icon {
-    font-size: clamp(1.2rem, 2vw, 1.8rem);
-    margin-bottom: var(--element-gap);
-}
-.feature-card h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-    color: var(--swiss-black);
-    margin-bottom: 0.3em;
-}
-.feature-card p {
-    font-family: var(--font-body);
-    font-size: var(--small-size);
-    color: #555;
-    line-height: 1.5;
-}
-
-/* Bullet list with red markers */
-.swiss-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.swiss-list li {
-    font-family: var(--font-body);
-    font-size: var(--body-size);
-    color: #333;
-    line-height: 1.5;
-    padding-left: 1.2em;
-    position: relative;
-    margin-bottom: var(--element-gap);
-}
-.swiss-list li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.6em;
-    width: 6px;
-    height: 6px;
-    background: var(--swiss-red);
-    border-radius: 0;
-}
-
-/* Pull quote */
-.pull-quote {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-style: italic;
-    font-size: clamp(1rem, 2.5vw, 1.75rem);
-    color: var(--swiss-black);
-    line-height: 1.4;
-    border-left: 4px solid var(--swiss-red);
-    padding-left: clamp(1rem, 2vw, 2rem);
-    max-width: 32em;
-}
-.pull-quote .quote-attribution {
-    display: block;
-    font-family: var(--font-body);
-    font-size: var(--small-size);
-    font-weight: 600;
-    font-style: normal;
-    color: var(--swiss-darkgray);
-    margin-top: var(--element-gap);
-    letter-spacing: 0.05em;
-}
-
-/* Three-column highlight */
-.highlight-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(0.5rem, 1.5vw, 1.5rem);
-    margin-top: var(--element-gap);
-}
-.highlight-item {
-    text-align: center;
-    padding: clamp(0.6rem, 1.5vw, 1.5rem);
-    background: var(--swiss-gray);
-    border-top: 3px solid var(--swiss-red);
-}
-.highlight-item .num {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: clamp(1.2rem, 2.5vw, 2rem);
-    color: var(--swiss-red);
-}
-.highlight-item .label {
-    font-family: var(--font-body);
-    font-size: var(--small-size);
-    color: #555;
-    margin-top: 0.3em;
-}
-
-/* Edit hotzone & toggle */
-.edit-hotzone {
-    position: fixed; top: 0; left: 0;
-    width: 80px; height: 80px;
-    z-index: 10000;
-    cursor: pointer;
-}
-.edit-toggle {
-    position: fixed; top: 16px; left: 16px;
-    z-index: 10001;
-    background: var(--swiss-black);
-    color: var(--swiss-white);
-    border: none;
-    padding: 8px 14px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 4px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-}
-.edit-toggle.show,
-.edit-toggle.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-.edit-toggle.active {
-    background: var(--swiss-red);
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
 }
 </style>
 </head>
 <body>
 
-<!-- Progress Bar -->
-<div class="progress-bar" id="progressBar"></div>
-
-<!-- Navigation Dots -->
-<nav class="nav-dots" id="navDots"></nav>
-
-<!-- Edit Hotzone & Toggle -->
-<div class="edit-hotzone" id="editHotzone"></div>
-<button class="edit-toggle" id="editToggle">✏️ 编辑</button>
-
-<!-- ===== SLIDE 1: TITLE ===== -->
-<section class="slide slide-title visible" id="slide-1">
-    <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <div class="title-block">
-            <div class="title-number">01</div>
-            <h1 class="reveal reveal-d2">以实干为笔，<br>在丰华热土作答<br>"十五五"</h1>
-            <p class="subtitle reveal reveal-d3">丰华街道"十五五"高质量发展宣讲</p>
-            <p class="speaker reveal reveal-d4">刘梦娜</p>
-        </div>
-        <div class="deco-rect reveal reveal-d5"></div>
+<!-- ============================================
+     SLIDE 1: TITLE
+     ============================================ -->
+<div class="slide slide-title">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="accent-line-horizontal"></div>
+    <div class="slide-content" style="align-items:center;justify-content:center;text-align:center;">
+        <div class="title-ornament">✦ &nbsp;实 干 为 笔 &nbsp; ✦</div>
+        <div class="title-main">以实干为笔<br>在丰华热土作答"十五五"</div>
+        <div class="title-sub">FengHua · Five-Year Plan Presentation</div>
     </div>
-</section>
+</div>
 
-<!-- ===== SLIDE 2: OPENING — 十五五的味道 ===== -->
-<section class="slide slide-content-page" id="slide-2">
+<!-- ============================================
+     SLIDE 2: CONTEXT / WHY NOW
+     ============================================ -->
+<div class="slide">
+    <div class="blob blob-3"></div>
+    <div class="accent-line accent-line-vertical" style="left:var(--slide-padding);top:50%;transform:translateY(-50%);"></div>
     <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <h2 class="reveal reveal-d1">十五五，是什么味道？</h2>
-        <div class="highlight-grid">
-            <div class="highlight-item reveal reveal-d2">
-                <div class="num">🥩</div>
-                <div class="label">裕华羊肉的甜辣味<br><span style="font-size:0.85em;color:#888">产业振兴</span></div>
-            </div>
-            <div class="highlight-item reveal reveal-d3">
-                <div class="num">🍓</div>
-                <div class="label">"莓小鹿"草莓的清甜味<br><span style="font-size:0.85em;color:#888">现代农业</span></div>
-            </div>
-            <div class="highlight-item reveal reveal-d4">
-                <div class="num">💦</div>
-                <div class="label">群众汗水里的咸味<br><span style="font-size:0.85em;color:#888">实干担当</span></div>
-            </div>
-        </div>
-        <p class="content-body reveal reveal-d5" style="margin-top:var(--content-gap); text-align:center;">
-            用实干这把<span class="highlight-red">"金钥匙"</span>，开启"十五五"高质量发展的新征程
-        </p>
-    </div>
-</section>
-
-<!-- ===== SLIDE 3: AGENDA ===== -->
-<section class="slide slide-section" id="slide-3">
-    <div class="slide-content">
-        <div class="section-num reveal reveal-d1">01</div>
-        <h2 class="reveal reveal-d2">产业提质</h2>
-        <p class="section-sub reveal reveal-d3">有高度的工业 · 有厚度的农业</p>
-
-        <div class="section-num reveal reveal-d4" style="margin-top:clamp(1rem,2vw,2rem); font-size:clamp(2rem,5vw,4rem);">02</div>
-        <h2 class="reveal reveal-d5">城乡融合</h2>
-        <p class="section-sub reveal reveal-d6">各美其美 · 美美与共</p>
-    </div>
-    <div class="deco-line"></div>
-</section>
-
-<!-- ===== SLIDE 4: AGENDA CONTINUED ===== -->
-<section class="slide slide-section" id="slide-4">
-    <div class="slide-content">
-        <div class="section-num reveal reveal-d1">03</div>
-        <h2 class="reveal reveal-d2">民生善治</h2>
-        <p class="section-sub reveal reveal-d3">不仅是安顿 · 更是安定</p>
-
-        <div class="section-num reveal reveal-d4" style="margin-top:clamp(1rem,2vw,2rem); font-size:clamp(2rem,5vw,4rem);">04</div>
-        <h2 class="reveal reveal-d5">绿色发展</h2>
-        <p class="section-sub reveal reveal-d6">高新引领 · 产城融合</p>
-    </div>
-    <div class="deco-line"></div>
-</section>
-
-<!-- ===== SLIDE 5: 产业提质 — 工业硬度 ===== -->
-<section class="slide slide-content-page" id="slide-5">
-    <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <h2 class="reveal reveal-d1">产业提质 · 工业的"硬度"</h2>
-        <div class="grid" style="margin-top:var(--element-gap);">
-            <div class="feature-card reveal reveal-d2">
-                <div class="card-icon">⚡</div>
-                <h3>新能源赛道</h3>
-                <p>聚焦新能源、新一代电子信息两大赛道，蜂巢能源、郎克斯等"链主"企业引领产业链升级</p>
-            </div>
-            <div class="feature-card reveal reveal-d3">
-                <div class="card-icon">🤖</div>
-                <h3>智改数转</h3>
-                <p>大力推进"智改数转"网联工程，让机器会说话，让数据会跑路</p>
-            </div>
-            <div class="feature-card reveal reveal-d4">
-                <div class="card-icon">🌱</div>
-                <h3>金种子计划</h3>
-                <p>盘活启航未来产业园等闲置载体，引储能、智能家居等优质项目落地</p>
-            </div>
-        </div>
-        <p class="content-body reveal reveal-d5" style="margin-top:var(--element-gap);">
-            建立全周期服务机制——不仅要招得来，还要<span class="highlight-red">服务好</span>
-        </p>
-    </div>
-</section>
-
-<!-- ===== SLIDE 6: 产业提质 — 农业广度 ===== -->
-<section class="slide slide-content-page" id="slide-6">
-    <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <h2 class="reveal reveal-d1">产业提质 · 农业的"广度"</h2>
-        <div class="grid" style="margin-top:var(--element-gap);">
-            <div class="feature-card reveal reveal-d2">
-                <div class="card-icon">🧄</div>
-                <h3>裕华大蒜</h3>
-                <p>国家地理标志金名片。从"靠天吃饭"到"靠技生财"，从"一碟小菜"变成保健品</p>
-            </div>
-            <div class="feature-card reveal reveal-d3">
-                <div class="card-icon">❄️</div>
-                <h3>冷链物流</h3>
-                <p>建起冷链物流体系，引进精深加工产业链，提升农产品附加值</p>
-            </div>
-            <div class="feature-card reveal reveal-d4">
-                <div class="card-icon">🏡</div>
-                <h3>农旅融合</h3>
-                <p>农房变客房，劳作变体验。土地里不仅能长出庄稼，更能长出"真金白银"</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ===== SLIDE 7: 城乡融合 ===== -->
-<section class="slide slide-content-page" id="slide-7">
-    <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <h2 class="reveal reveal-d1">城乡融合 · 双向奔赴</h2>
-        <div class="pull-quote reveal reveal-d2" style="margin-bottom:var(--content-gap);">
-            "各美其美，美美与共"
-            <span class="quote-attribution">—— 拒绝割裂式发展</span>
-        </div>
-        <div class="grid" style="grid-template-columns:1fr 1fr;">
-            <div class="feature-card reveal reveal-d3" style="border-left-color:var(--swiss-black);">
-                <div class="card-icon">🏙️</div>
-                <h3>城区板块</h3>
-                <p>优化科创园区和生活配套，道路硬化、路灯亮化、河道净化</p>
-            </div>
-            <div class="feature-card reveal reveal-d4" style="border-left-color:var(--swiss-black);">
-                <div class="card-icon">🌿</div>
-                <h3>乡村板块</h3>
-                <p>发展休闲采摘、乡村民宿，电商平台让农产品走进千家万户</p>
-            </div>
-        </div>
-        <p class="content-body reveal reveal-d5" style="margin-top:var(--element-gap); text-align:center;">
-            <span class="highlight-red">城市资源下乡 · 乡村特色进城</span> — 产城融合的生动写照
-        </p>
-    </div>
-</section>
-
-<!-- ===== SLIDE 8: 民生善治 ===== -->
-<section class="slide slide-content-page" id="slide-8">
-    <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <h2 class="reveal reveal-d1">民生善治 · 不仅是安顿</h2>
-        <div class="pull-quote reveal reveal-d2" style="margin-bottom:var(--content-gap);">
-            民生不是冷冰冰的数字
-            <span class="quote-attribution">而是长者食堂的一碗热汤，是便民服务中心的一张笑脸，是网格员脚下的一双磨破的鞋</span>
-        </div>
-        <ul class="swiss-list reveal reveal-d3">
-            <li>连续多年推进<span class="highlight-red">"十大民生实事"</span></li>
-            <li>兜牢就业、养老、便民服务的底线</li>
-            <li>深化<span class="highlight-red">"议政代表会"</span>制度，把话语权交给群众</li>
-            <li>用好<span class="highlight-red">"网格化管理"</span>，矛盾纠纷不出格、不上交</li>
+        <div class="slide-number">01</div>
+        <h2 class="section-title">时代之问：<br>"十五五"的丰华使命</h2>
+        <div class="section-subtitle">在国家战略与区域责任的交汇点上</div>
+        <ul class="bullets">
+            <li><strong>国家战略纵深推进</strong> — 面对百年未有之大变局，"十五五"规划承载着中国式现代化从蓝图走向实景的历史使命</li>
+            <li><strong>丰华机遇窗口开启</strong> — 作为长三角重要节点城市，丰华在数字经济、新质生产力、城乡融合等领域迎来战略红利期</li>
+            <li><strong>转型挑战不容回避</strong> — 产业升级阵痛、人口结构变化、生态环境约束、区域竞争加剧，四大挑战并列在前</li>
+            <li><strong>实干是最响亮的回答</strong> — 在机遇与挑战交织的新阶段，唯有以实干为笔，方能在丰华热土上书写合格答卷</li>
         </ul>
     </div>
-</section>
+</div>
 
-<!-- ===== SLIDE 9: 党建引领 ===== -->
-<section class="slide slide-content-page" id="slide-9">
+<!-- ============================================
+     SLIDE 3: SECTION DIVIDER — VISION
+     ============================================ -->
+<div class="slide section-divider">
+    <div class="blob blob-1"></div>
+    <div class="slide-content" style="align-items:center;">
+        <div class="divider-number">I</div>
+        <div class="divider-title">愿 景</div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 4: VISION — THREE PILLARS
+     ============================================ -->
+<div class="slide">
+    <div class="accent-line accent-line-vertical"></div>
     <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <h2 class="reveal reveal-d1">党建引领 · 凝聚合力</h2>
-        <div class="grid" style="margin-top:var(--element-gap);">
-            <div class="feature-card reveal reveal-d2">
-                <div class="card-icon">🚩</div>
-                <h3>党支部建在产业链上</h3>
-                <p>让党组织覆盖到经济发展的最前沿，企业招工难、邻里矛盾，党员干部冲在一线</p>
+        <div class="slide-number">02</div>
+        <h2 class="section-title">三大愿景支柱</h2>
+        <div class="section-subtitle">为丰华"十五五"锚定航向</div>
+        <div class="grid-3" style="margin-top:clamp(0.5rem,1.5vh,1rem);">
+            <div class="card">
+                <span class="card-number">01</span>
+                <h3>创新驱动之城</h3>
+                <p>建设长三角科技成果转化首选地，打造具有全国影响力的数字经济高地。R&amp;D投入强度力争突破3.5%。</p>
             </div>
-            <div class="feature-card reveal reveal-d3">
-                <div class="card-icon">🤝</div>
-                <h3>共谋发展</h3>
-                <p>凝聚企业、村居、群众的多方合力，形成共建共治共享的治理格局</p>
+            <div class="card">
+                <span class="card-number">02</span>
+                <h3>绿色生态之城</h3>
+                <p>构建"一江两廊三山"生态格局，实现碳达峰碳中和关键目标。城市绿化覆盖率提升至42%，打造人与自然和谐共生的现代化样板。</p>
             </div>
-            <div class="feature-card reveal reveal-d4">
-                <div class="card-icon">🏠</div>
-                <h3>共建家园</h3>
-                <p>凝聚企业、村居、群众合力，形成"共谋发展、共建家园、共享成果"良好氛围</p>
+            <div class="card">
+                <span class="card-number">03</span>
+                <h3>幸福宜居之城</h3>
+                <p>以"最多跑一次"改革为牵引，构建15分钟品质生活圈。居民人均可支配收入年均增长6%以上，让发展温度可感可知。</p>
             </div>
         </div>
     </div>
-</section>
+</div>
 
-<!-- ===== SLIDE 10: CLOSING ===== -->
-<section class="slide slide-section" id="slide-10">
-    <div class="slide-content">
-        <div class="section-num reveal reveal-d1">✦</div>
-        <h2 class="reveal reveal-d2" style="font-size:var(--title-size);">锚定"高新引领"</h2>
-        <h2 class="reveal reveal-d3" style="font-size:var(--h2-size); color:var(--swiss-red); margin-top:var(--element-gap);">产城融合 · 绿色发展</h2>
-        <p class="section-sub reveal reveal-d4" style="margin-top:var(--content-gap);">
-            用产业的"筋骨"支撑起发展的"脊梁"<br>
-            用生态的"底色"描绘出未来的"成色"
-        </p>
-        <p class="section-sub reveal reveal-d5" style="margin-top:clamp(1.5rem,3vw,3rem); font-size:var(--body-size); font-weight:600; color:rgba(255,255,255,0.8);">
-            "十五五"的号角已经吹响 · 丰华的答卷正在书写
-        </p>
+<!-- ============================================
+     SLIDE 5: SECTION DIVIDER — STRATEGY
+     ============================================ -->
+<div class="slide section-divider">
+    <div class="blob blob-2"></div>
+    <div class="slide-content" style="align-items:center;">
+        <div class="divider-number">II</div>
+        <div class="divider-title">战 略</div>
     </div>
-    <div class="deco-line"></div>
-</section>
+</div>
 
-<!-- ===== SLIDE 11: THANK YOU ===== -->
-<section class="slide slide-title" id="slide-11">
+<!-- ============================================
+     SLIDE 6: STRATEGY — FIVE KEY INITIATIVES
+     ============================================ -->
+<div class="slide">
+    <div class="blob blob-1" style="opacity:0.06;"></div>
+    <div class="accent-line accent-line-vertical"></div>
     <div class="slide-content">
-        <div class="accent-bar reveal reveal-d1"></div>
-        <div class="title-block">
-            <div class="title-number">谢谢</div>
-            <h1 class="reveal reveal-d2" style="font-size:var(--title-size);">谢谢大家</h1>
-            <p class="subtitle reveal reveal-d3">宣讲人：刘梦娜 · 丰华街道</p>
-            <p class="speaker reveal reveal-d4" style="text-transform:none; margin-top:clamp(1.5rem,3vw,3rem);">
-                以实干为笔，在丰华热土作答"十五五"
-            </p>
+        <div class="slide-number">03</div>
+        <h2 class="section-title">五大战略行动</h2>
+        <div class="section-subtitle">以系统性思维谋划关键突破</div>
+        <div class="grid-2" style="margin-top:clamp(0.5rem,1.5vh,1rem);">
+            <div class="card">
+                <span class="card-number">01</span>
+                <h3>产业跃升计划</h3>
+                <p>聚焦人工智能、生物医药、新能源三大赛道，培育千亿级产业集群，新增高新技术企业500家。</p>
+            </div>
+            <div class="card">
+                <span class="card-number">02</span>
+                <h3>人才引力计划</h3>
+                <p>实施"丰华英才"工程，建设人才公寓5000套，设立10亿元人才发展基金，五年引进高层次人才3000人。</p>
+            </div>
+            <div class="card">
+                <span class="card-number">03</span>
+                <h3>城乡融合计划</h3>
+                <p>推进城市有机更新与乡村振兴同频共振，建设未来社区20个、和美乡村示范村50个，缩小城乡收入比至1.6:1。</p>
+            </div>
+            <div class="card">
+                <span class="card-number">04</span>
+                <h3>开放链接计划</h3>
+                <p>融入长三角一体化发展，打通跨区域产业链条，外贸进出口总额突破2000亿元，实际利用外资年均增长10%。</p>
+            </div>
+            <div class="card">
+                <span class="card-number">05</span>
+                <h3>数字底座计划</h3>
+                <p>率先建成5G-A全域覆盖城市，建设城市大脑3.0，政府服务事项网上可办率提升至98%以上。</p>
+            </div>
         </div>
-        <div class="deco-rect reveal reveal-d5"></div>
     </div>
-</section>
+</div>
+
+<!-- ============================================
+     SLIDE 7: SECTION DIVIDER — ACTION
+     ============================================ -->
+<div class="slide section-divider">
+    <div class="blob blob-3" style="opacity:0.12;"></div>
+    <div class="slide-content" style="align-items:center;">
+        <div class="divider-number">III</div>
+        <div class="divider-title">实 干</div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 8: ACTION — IMPLEMENTATION ROADMAP
+     ============================================ -->
+<div class="slide">
+    <div class="accent-line accent-line-vertical"></div>
+    <div class="slide-content">
+        <div class="slide-number">04</div>
+        <h2 class="section-title">实施路线图</h2>
+        <div class="section-subtitle">三年行动计划，一年一个台阶</div>
+        <div class="grid-3" style="margin-top:clamp(0.5rem,1.5vh,1rem);">
+            <div class="card">
+                <span class="card-number">2026 · 筑基</span>
+                <h3>夯基垒台</h3>
+                <p>完成规划体系编制，启动首批50个标志性项目。建立"领导挂帅+专班推进"工作机制，确保开好局起好步。</p>
+            </div>
+            <div class="card">
+                <span class="card-number">2027 · 突破</span>
+                <h3>攻坚突破</h3>
+                <p>重点领域改革取得实质性进展，三大先导产业产值突破800亿元。城市宜居指数进入全省前十。</p>
+            </div>
+            <div class="card">
+                <span class="card-number">2028 · 成势</span>
+                <h3>整体成势</h3>
+                <p>主要指标完成进度超过70%，形成可复制推广的"丰华经验"，城市综合竞争力实现跨越式提升。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 9: ACTION — GOVERNANCE SAFEGUARDS
+     ============================================ -->
+<div class="slide">
+    <div class="blob blob-2" style="opacity:0.06;"></div>
+    <div class="accent-line accent-line-vertical"></div>
+    <div class="slide-content">
+        <div class="slide-number">05</div>
+        <h2 class="section-title">保障机制</h2>
+        <div class="section-subtitle">以制度建设确保规划落地</div>
+        <ul class="bullets" style="margin-top:clamp(0.5rem,1.5vh,1rem);">
+            <li><strong>组织保障</strong> — 成立"十五五"规划实施领导小组，建立季度调度、年度评估、中期调整的闭环管理机制</li>
+            <li><strong>资金保障</strong> — 设立300亿元产业引导基金，撬动社会资本投入；探索基础设施REITs试点，拓宽融资渠道</li>
+            <li><strong>法治保障</strong> — 将规划核心指标纳入法治化轨道，实行年度目标责任制和离任审计制，确保"一张蓝图绘到底"</li>
+            <li><strong>监督保障</strong> — 建立"人大代表+政协委员+公众代表"三方监督机制，每年发布规划实施进展白皮书</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 10: SECTION DIVIDER — CLOSING
+     ============================================ -->
+<div class="slide section-divider">
+    <div class="blob blob-1" style="opacity:0.08;"></div>
+    <div class="slide-content" style="align-items:center;">
+        <div class="divider-number">IV</div>
+        <div class="divider-title">答 卷</div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 11: CLOSING QUOTE
+     ============================================ -->
+<div class="slide">
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="slide-content quote-slide">
+        <div class="quote-ornament">&ldquo;</div>
+        <div class="quote-text">实干是最响亮的语言，<br>实绩是最有力的答卷。</div>
+        <div class="quote-attribution">—— 丰华"十五五"规划</div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 12: THANK YOU / END
+     ============================================ -->
+<div class="slide slide-title">
+    <div class="blob blob-1"></div>
+    <div class="accent-line-horizontal"></div>
+    <div class="slide-content" style="align-items:center;justify-content:center;text-align:center;">
+        <div class="title-ornament" style="margin-bottom:clamp(0.5rem,1.5vh,1rem);">✦ &nbsp; 感 谢 关 注 &nbsp; ✦</div>
+        <div class="title-main" style="font-size:clamp(1.5rem,4vw,3rem);">以实干为笔<br>在丰华热土作答"十五五"</div>
+        <div class="title-sub" style="margin-top:clamp(1rem,2.5vh,2rem);">奋勇争先 · 实干担当</div>
+    </div>
+</div>
+
+<!-- ============================================
+     NAVIGATION DOTS
+     ============================================ -->
+<nav class="nav-dots" id="navDots" aria-label="幻灯片导航"></nav>
+<div class="keyboard-hint">← 方向键 / 滚轮翻页 →</div>
 
 <script>
 (function() {
-    'use strict';
-
     const slides = document.querySelectorAll('.slide');
-    const navDots = document.getElementById('navDots');
-    const progressBar = document.getElementById('progressBar');
-    let currentSlide = 0;
-    let isScrolling = false;
-    let touchStartY = 0;
+    const navContainer = document.getElementById('navDots');
+    const dots = [];
 
-    // ---- Build nav dots ----
-    slides.forEach((s, i) => {
+    slides.forEach((_, i) => {
         const dot = document.createElement('button');
-        dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `跳到第 ${i + 1} 页`);
-        dot.addEventListener('click', () => goToSlide(i));
-        navDots.appendChild(dot);
+        dot.className = 'nav-dot';
+        dot.setAttribute('aria-label', `跳转到第 ${i + 1} 页`);
+        dot.addEventListener('click', () => {
+            slides[i].scrollIntoView({ behavior: 'smooth' });
+        });
+        navContainer.appendChild(dot);
+        dots.push(dot);
     });
 
-    function goToSlide(index) {
-        if (isScrolling || index < 0 || index >= slides.length) return;
-        isScrolling = true;
-        currentSlide = index;
-        slides[index].scrollIntoView({ behavior: 'smooth' });
-        updateUI();
-        setTimeout(() => { isScrolling = false; }, 600);
-    }
+    if (dots.length > 0) dots[0].classList.add('active');
 
-    function updateUI() {
-        const dots = navDots.querySelectorAll('.nav-dot');
-        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-        const pct = ((currentSlide + 1) / slides.length) * 100;
-        progressBar.style.width = pct + '%';
-
-        // Trigger visibility
-        slides.forEach((s, i) => {
-            s.classList.toggle('visible', i <= currentSlide);
-        });
-    }
-
-    // ---- Intersection Observer ----
+    let ticking = false;
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const idx = Array.from(slides).indexOf(entry.target);
-                if (idx >= 0) {
-                    currentSlide = idx;
-                    updateUI();
+        if (ticking) return;
+        requestAnimationFrame(() => {
+            let activeIndex = 0;
+            let maxRatio = 0;
+            entries.forEach(entry => {
+                if (entry.intersectionRatio > maxRatio) {
+                    maxRatio = entry.intersectionRatio;
+                    activeIndex = Array.from(slides).indexOf(entry.target);
                 }
-                entry.target.classList.add('visible');
-            }
+            });
+            dots.forEach((d, i) => d.classList.toggle('active', i === activeIndex));
+            ticking = false;
         });
-    }, { threshold: 0.3 });
+        ticking = true;
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
 
     slides.forEach(s => observer.observe(s));
-
-    // ---- Keyboard ----
-    document.addEventListener('keydown', (e) => {
-        if (e.target.closest('[contenteditable]')) return;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
-            e.preventDefault();
-            goToSlide(currentSlide + 1);
-        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            goToSlide(currentSlide - 1);
-        } else if (e.key === 'Home') {
-            e.preventDefault();
-            goToSlide(0);
-        } else if (e.key === 'End') {
-            e.preventDefault();
-            goToSlide(slides.length - 1);
-        }
-    });
-
-    // ---- Mouse Wheel ----
-    document.addEventListener('wheel', (e) => {
-        if (isScrolling) return;
-        if (e.deltaY > 0) goToSlide(currentSlide + 1);
-        else if (e.deltaY < 0) goToSlide(currentSlide - 1);
-    }, { passive: true });
-
-    // ---- Touch / Swipe ----
-    document.addEventListener('touchstart', (e) => {
-        touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-    document.addEventListener('touchend', (e) => {
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dy) > 40) {
-            if (dy < 0) goToSlide(currentSlide + 1);
-            else goToSlide(currentSlide - 1);
-        }
-    }, { passive: true });
-
-    // ---- Edit Toggle ----
-    const editToggle = document.getElementById('editToggle');
-    const editHotzone = document.getElementById('editHotzone');
-    let editModeActive = false;
-    let hideTimeout = null;
-    let editData = {};
-
-    // Load saved edits
-    try {
-        const saved = localStorage.getItem('fenghua-edit-data');
-        if (saved) editData = JSON.parse(saved);
-    } catch(e) {}
-
-    function showEditToggle() {
-        if (hideTimeout) clearTimeout(hideTimeout);
-        if (!editModeActive) editToggle.classList.add('show');
-    }
-
-    function hideEditToggle() {
-        if (editModeActive) return;
-        hideTimeout = setTimeout(() => {
-            editToggle.classList.remove('show');
-        }, 400);
-    }
-
-    editHotzone.addEventListener('mouseenter', showEditToggle);
-    editHotzone.addEventListener('mouseleave', hideEditToggle);
-    editToggle.addEventListener('mouseenter', showEditToggle);
-    editToggle.addEventListener('mouseleave', hideEditToggle);
-    editHotzone.addEventListener('click', toggleEditMode);
-    editToggle.addEventListener('click', toggleEditMode);
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'e' || e.key === 'E') {
-            if (!e.target.closest('[contenteditable]')) {
-                e.preventDefault();
-                toggleEditMode();
-            }
-        }
-    });
-
-    function toggleEditMode() {
-        editModeActive = !editModeActive;
-        editToggle.classList.toggle('active', editModeActive);
-        editToggle.textContent = editModeActive ? '💾 保存' : '✏️ 编辑';
-        if (editModeActive) {
-            editToggle.classList.add('show');
-            document.querySelectorAll('.slide-content-page h2, .slide-content-page .content-body, .slide-title h1, .slide-title .subtitle, .pull-quote, .swiss-list li, .feature-card h3, .feature-card p, .section-sub, .highlight-item .label, .speaker').forEach(el => {
-                el.contentEditable = 'true';
-                el.spellcheck = false;
-                el.style.outline = 'none';
-                el.addEventListener('blur', saveContent);
-            });
-        } else {
-            editToggle.classList.remove('show');
-            document.querySelectorAll('[contenteditable]').forEach(el => {
-                el.contentEditable = 'false';
-                el.removeEventListener('blur', saveContent);
-            });
-            // Save to file
-            exportHTML();
-        }
-    }
-
-    function saveContent(e) {
-        const el = e.target;
-        // Generate unique key
-        const slideEl = el.closest('.slide');
-        if (!slideEl) return;
-        const slideId = slideEl.id;
-        const idx = Array.from(slideEl.querySelectorAll('[contenteditable]')).indexOf(el);
-        editData[slideId + '-' + idx] = el.innerHTML;
-        try { localStorage.setItem('fenghua-edit-data', JSON.stringify(editData)); } catch(e) {}
-    }
-
-    // Restore saved edits
-    function restoreEdits() {
-        slides.forEach(slide => {
-            const slideId = slide.id;
-            const editables = slide.querySelectorAll('[contenteditable]');
-            editables.forEach((el, idx) => {
-                const key = slideId + '-' + idx;
-                if (editData[key]) {
-                    el.innerHTML = editData[key];
-                }
-            });
-        });
-    }
-    restoreEdits();
-
-    function exportHTML() {
-        const clone = document.documentElement.cloneNode(true);
-        // Remove edit UI from clone
-        const cloneHotzone = clone.querySelector('.edit-hotzone');
-        const cloneToggle = clone.querySelector('.edit-toggle');
-        if (cloneHotzone) cloneHotzone.remove();
-        if (cloneToggle) cloneToggle.remove();
-        // Strip contenteditable
-        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-
-        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const blob = new Blob([html], { type: 'text/html' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = '丰华宣讲_十五五.html';
-        a.click();
-        URL.revokeObjectURL(url);
-    }
-
-    // Toggle Edit button shows "export" style
-    // Expose save to window so user can also Ctrl+S
-    window.savePresentation = exportHTML;
-
-    // Ctrl+S to save
-    document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-            e.preventDefault();
-            if (editModeActive) {
-                exportHTML();
-            }
-        }
-    });
-
-    // Init
-    updateUI();
 })();
 </script>
+
 </body>
 </html>
