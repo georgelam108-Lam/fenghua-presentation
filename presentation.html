@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>以实干为笔，在丰华热土作答"十五五"</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+}
+
+:root {
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+}
+
+.card, .container, .content-box {
+    max-width: min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+}
+
+.feature-list, .bullet-list { gap: clamp(0.4rem, 1vh, 1rem); }
+.feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.4; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+    }
+}
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+    }
+}
+@media (max-width: 600px) {
+    :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+    .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+    html { scroll-behavior: auto; }
+}
+
+/* ===========================================
+   SWISS MODERN — THEME STYLES
+   =========================================== */
+:root {
+    --swiss-white: #ffffff;
+    --swiss-black: #000000;
+    --swiss-red: #ff3300;
+    --swiss-gray: #f2f2f2;
+    --swiss-darkgray: #888888;
+    --swiss-lightgray: #e8e8e8;
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    --duration-normal: 0.6s;
+}
+
+/* Progress bar */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--swiss-red);
+    z-index: 9999;
+    transition: width 0.3s var(--ease-out-expo);
+}
+
+/* Navigation dots */
+.nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--swiss-darkgray);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out-expo);
+    opacity: 0.4;
+}
+.nav-dot.active {
+    background: var(--swiss-red);
+    opacity: 1;
+    transform: scale(1.4);
+}
+
+/* Swiss grid lines - decorative */
+.grid-line-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(0,0,0,0.04);
+}
+.grid-line-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(0,0,0,0.04);
+}
+
+/* Red accent bar */
+.accent-bar {
+    width: 60px;
+    height: 4px;
+    background: var(--swiss-red);
+    margin-bottom: clamp(0.5rem, 1.5vw, 1.5rem);
+}
+
+/* ===========================================
+   ANIMATIONS
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+}
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+
+.slide.visible .reveal-d1 { transition-delay: 0.1s; }
+.slide.visible .reveal-d2 { transition-delay: 0.2s; }
+.slide.visible .reveal-d3 { transition-delay: 0.3s; }
+.slide.visible .reveal-d4 { transition-delay: 0.4s; }
+.slide.visible .reveal-d5 { transition-delay: 0.5s; }
+.slide.visible .reveal-d6 { transition-delay: 0.6s; }
+
+/* Scale in for feature cards */
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+}
+.slide.visible .reveal-scale { opacity: 1; transform: scale(1); }
+
+/* ===========================================
+   SLIDE-SPECIFIC STYLES
+   =========================================== */
+
+/* --- Slide 1: Title --- */
+.slide-title {
+    background: var(--swiss-white);
+}
+.slide-title .title-block {
+    position: relative;
+}
+.slide-title .title-number {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(4rem, 12vw, 10rem);
+    color: var(--swiss-black);
+    opacity: 0.04;
+    position: absolute;
+    top: clamp(-3rem, -8vw, -6rem);
+    right: 0;
+    line-height: 1;
+    user-select: none;
+}
+.slide-title h1 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: var(--title-size);
+    color: var(--swiss-black);
+    line-height: 1.15;
+    max-width: 12em;
+}
+.slide-title .subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+    font-weight: 400;
+    color: var(--swiss-darkgray);
+    margin-top: var(--element-gap);
+    letter-spacing: 0.05em;
+}
+.slide-title .speaker {
+    font-family: var(--font-body);
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    font-weight: 600;
+    color: var(--swiss-red);
+    margin-top: clamp(1rem, 2vw, 2rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.slide-title .deco-rect {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: clamp(80px, 15vw, 200px);
+    height: clamp(80px, 15vw, 200px);
+    border: 2px solid var(--swiss-red);
+    opacity: 0.15;
+}
+
+/* --- Slide: Section --- */
+.slide-section {
+    background: var(--swiss-black);
+    color: var(--swiss-white);
+}
+.slide-section .section-num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--swiss-red);
+    line-height: 1;
+    margin-bottom: var(--element-gap);
+}
+.slide-section h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--h2-size);
+    color: var(--swiss-white);
+    line-height: 1.2;
+}
+.slide-section .section-sub {
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    margin-top: var(--element-gap);
+    max-width: 32em;
+}
+.slide-section .deco-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--swiss-red);
+}
+
+/* --- Slide: Content --- */
+.slide-content-page {
+    background: var(--swiss-white);
+}
+.slide-content-page h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--h2-size);
+    color: var(--swiss-black);
+    margin-bottom: var(--content-gap);
+    line-height: 1.2;
+}
+.slide-content-page .content-body {
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    color: #333;
+    line-height: 1.6;
+    max-width: 40em;
+}
+.slide-content-page .content-body p {
+    margin-bottom: var(--element-gap);
+}
+.slide-content-page .highlight-red {
+    color: var(--swiss-red);
+    font-weight: 700;
+}
+
+/* Feature cards */
+.feature-card {
+    background: var(--swiss-gray);
+    padding: clamp(0.8rem, 1.5vw, 1.5rem);
+    border-radius: 0;
+    position: relative;
+    border-left: 3px solid var(--swiss-red);
+}
+.feature-card .card-icon {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    margin-bottom: var(--element-gap);
+}
+.feature-card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+    color: var(--swiss-black);
+    margin-bottom: 0.3em;
+}
+.feature-card p {
+    font-family: var(--font-body);
+    font-size: var(--small-size);
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Bullet list with red markers */
+.swiss-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.swiss-list li {
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    color: #333;
+    line-height: 1.5;
+    padding-left: 1.2em;
+    position: relative;
+    margin-bottom: var(--element-gap);
+}
+.swiss-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    background: var(--swiss-red);
+    border-radius: 0;
+}
+
+/* Pull quote */
+.pull-quote {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.75rem);
+    color: var(--swiss-black);
+    line-height: 1.4;
+    border-left: 4px solid var(--swiss-red);
+    padding-left: clamp(1rem, 2vw, 2rem);
+    max-width: 32em;
+}
+.pull-quote .quote-attribution {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--small-size);
+    font-weight: 600;
+    font-style: normal;
+    color: var(--swiss-darkgray);
+    margin-top: var(--element-gap);
+    letter-spacing: 0.05em;
+}
+
+/* Three-column highlight */
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.5rem, 1.5vw, 1.5rem);
+    margin-top: var(--element-gap);
+}
+.highlight-item {
+    text-align: center;
+    padding: clamp(0.6rem, 1.5vw, 1.5rem);
+    background: var(--swiss-gray);
+    border-top: 3px solid var(--swiss-red);
+}
+.highlight-item .num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    color: var(--swiss-red);
+}
+.highlight-item .label {
+    font-family: var(--font-body);
+    font-size: var(--small-size);
+    color: #555;
+    margin-top: 0.3em;
+}
+
+/* Edit hotzone & toggle */
+.edit-hotzone {
+    position: fixed; top: 0; left: 0;
+    width: 80px; height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+.edit-toggle {
+    position: fixed; top: 16px; left: 16px;
+    z-index: 10001;
+    background: var(--swiss-black);
+    color: var(--swiss-white);
+    border: none;
+    padding: 8px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+.edit-toggle.show,
+.edit-toggle.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.edit-toggle.active {
+    background: var(--swiss-red);
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Navigation Dots -->
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- Edit Hotzone & Toggle -->
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle">✏️ 编辑</button>
+
+<!-- ===== SLIDE 1: TITLE ===== -->
+<section class="slide slide-title visible" id="slide-1">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <div class="title-block">
+            <div class="title-number">01</div>
+            <h1 class="reveal reveal-d2">以实干为笔，<br>在丰华热土作答<br>"十五五"</h1>
+            <p class="subtitle reveal reveal-d3">丰华街道"十五五"高质量发展宣讲</p>
+            <p class="speaker reveal reveal-d4">刘梦娜</p>
+        </div>
+        <div class="deco-rect reveal reveal-d5"></div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 2: OPENING — 十五五的味道 ===== -->
+<section class="slide slide-content-page" id="slide-2">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <h2 class="reveal reveal-d1">十五五，是什么味道？</h2>
+        <div class="highlight-grid">
+            <div class="highlight-item reveal reveal-d2">
+                <div class="num">🥩</div>
+                <div class="label">裕华羊肉的甜辣味<br><span style="font-size:0.85em;color:#888">产业振兴</span></div>
+            </div>
+            <div class="highlight-item reveal reveal-d3">
+                <div class="num">🍓</div>
+                <div class="label">"莓小鹿"草莓的清甜味<br><span style="font-size:0.85em;color:#888">现代农业</span></div>
+            </div>
+            <div class="highlight-item reveal reveal-d4">
+                <div class="num">💦</div>
+                <div class="label">群众汗水里的咸味<br><span style="font-size:0.85em;color:#888">实干担当</span></div>
+            </div>
+        </div>
+        <p class="content-body reveal reveal-d5" style="margin-top:var(--content-gap); text-align:center;">
+            用实干这把<span class="highlight-red">"金钥匙"</span>，开启"十五五"高质量发展的新征程
+        </p>
+    </div>
+</section>
+
+<!-- ===== SLIDE 3: AGENDA ===== -->
+<section class="slide slide-section" id="slide-3">
+    <div class="slide-content">
+        <div class="section-num reveal reveal-d1">01</div>
+        <h2 class="reveal reveal-d2">产业提质</h2>
+        <p class="section-sub reveal reveal-d3">有高度的工业 · 有厚度的农业</p>
+
+        <div class="section-num reveal reveal-d4" style="margin-top:clamp(1rem,2vw,2rem); font-size:clamp(2rem,5vw,4rem);">02</div>
+        <h2 class="reveal reveal-d5">城乡融合</h2>
+        <p class="section-sub reveal reveal-d6">各美其美 · 美美与共</p>
+    </div>
+    <div class="deco-line"></div>
+</section>
+
+<!-- ===== SLIDE 4: AGENDA CONTINUED ===== -->
+<section class="slide slide-section" id="slide-4">
+    <div class="slide-content">
+        <div class="section-num reveal reveal-d1">03</div>
+        <h2 class="reveal reveal-d2">民生善治</h2>
+        <p class="section-sub reveal reveal-d3">不仅是安顿 · 更是安定</p>
+
+        <div class="section-num reveal reveal-d4" style="margin-top:clamp(1rem,2vw,2rem); font-size:clamp(2rem,5vw,4rem);">04</div>
+        <h2 class="reveal reveal-d5">绿色发展</h2>
+        <p class="section-sub reveal reveal-d6">高新引领 · 产城融合</p>
+    </div>
+    <div class="deco-line"></div>
+</section>
+
+<!-- ===== SLIDE 5: 产业提质 — 工业硬度 ===== -->
+<section class="slide slide-content-page" id="slide-5">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <h2 class="reveal reveal-d1">产业提质 · 工业的"硬度"</h2>
+        <div class="grid" style="margin-top:var(--element-gap);">
+            <div class="feature-card reveal reveal-d2">
+                <div class="card-icon">⚡</div>
+                <h3>新能源赛道</h3>
+                <p>聚焦新能源、新一代电子信息两大赛道，蜂巢能源、郎克斯等"链主"企业引领产业链升级</p>
+            </div>
+            <div class="feature-card reveal reveal-d3">
+                <div class="card-icon">🤖</div>
+                <h3>智改数转</h3>
+                <p>大力推进"智改数转"网联工程，让机器会说话，让数据会跑路</p>
+            </div>
+            <div class="feature-card reveal reveal-d4">
+                <div class="card-icon">🌱</div>
+                <h3>金种子计划</h3>
+                <p>盘活启航未来产业园等闲置载体，引储能、智能家居等优质项目落地</p>
+            </div>
+        </div>
+        <p class="content-body reveal reveal-d5" style="margin-top:var(--element-gap);">
+            建立全周期服务机制——不仅要招得来，还要<span class="highlight-red">服务好</span>
+        </p>
+    </div>
+</section>
+
+<!-- ===== SLIDE 6: 产业提质 — 农业广度 ===== -->
+<section class="slide slide-content-page" id="slide-6">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <h2 class="reveal reveal-d1">产业提质 · 农业的"广度"</h2>
+        <div class="grid" style="margin-top:var(--element-gap);">
+            <div class="feature-card reveal reveal-d2">
+                <div class="card-icon">🧄</div>
+                <h3>裕华大蒜</h3>
+                <p>国家地理标志金名片。从"靠天吃饭"到"靠技生财"，从"一碟小菜"变成保健品</p>
+            </div>
+            <div class="feature-card reveal reveal-d3">
+                <div class="card-icon">❄️</div>
+                <h3>冷链物流</h3>
+                <p>建起冷链物流体系，引进精深加工产业链，提升农产品附加值</p>
+            </div>
+            <div class="feature-card reveal reveal-d4">
+                <div class="card-icon">🏡</div>
+                <h3>农旅融合</h3>
+                <p>农房变客房，劳作变体验。土地里不仅能长出庄稼，更能长出"真金白银"</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 7: 城乡融合 ===== -->
+<section class="slide slide-content-page" id="slide-7">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <h2 class="reveal reveal-d1">城乡融合 · 双向奔赴</h2>
+        <div class="pull-quote reveal reveal-d2" style="margin-bottom:var(--content-gap);">
+            "各美其美，美美与共"
+            <span class="quote-attribution">—— 拒绝割裂式发展</span>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;">
+            <div class="feature-card reveal reveal-d3" style="border-left-color:var(--swiss-black);">
+                <div class="card-icon">🏙️</div>
+                <h3>城区板块</h3>
+                <p>优化科创园区和生活配套，道路硬化、路灯亮化、河道净化</p>
+            </div>
+            <div class="feature-card reveal reveal-d4" style="border-left-color:var(--swiss-black);">
+                <div class="card-icon">🌿</div>
+                <h3>乡村板块</h3>
+                <p>发展休闲采摘、乡村民宿，电商平台让农产品走进千家万户</p>
+            </div>
+        </div>
+        <p class="content-body reveal reveal-d5" style="margin-top:var(--element-gap); text-align:center;">
+            <span class="highlight-red">城市资源下乡 · 乡村特色进城</span> — 产城融合的生动写照
+        </p>
+    </div>
+</section>
+
+<!-- ===== SLIDE 8: 民生善治 ===== -->
+<section class="slide slide-content-page" id="slide-8">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <h2 class="reveal reveal-d1">民生善治 · 不仅是安顿</h2>
+        <div class="pull-quote reveal reveal-d2" style="margin-bottom:var(--content-gap);">
+            民生不是冷冰冰的数字
+            <span class="quote-attribution">而是长者食堂的一碗热汤，是便民服务中心的一张笑脸，是网格员脚下的一双磨破的鞋</span>
+        </div>
+        <ul class="swiss-list reveal reveal-d3">
+            <li>连续多年推进<span class="highlight-red">"十大民生实事"</span></li>
+            <li>兜牢就业、养老、便民服务的底线</li>
+            <li>深化<span class="highlight-red">"议政代表会"</span>制度，把话语权交给群众</li>
+            <li>用好<span class="highlight-red">"网格化管理"</span>，矛盾纠纷不出格、不上交</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== SLIDE 9: 党建引领 ===== -->
+<section class="slide slide-content-page" id="slide-9">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <h2 class="reveal reveal-d1">党建引领 · 凝聚合力</h2>
+        <div class="grid" style="margin-top:var(--element-gap);">
+            <div class="feature-card reveal reveal-d2">
+                <div class="card-icon">🚩</div>
+                <h3>党支部建在产业链上</h3>
+                <p>让党组织覆盖到经济发展的最前沿，企业招工难、邻里矛盾，党员干部冲在一线</p>
+            </div>
+            <div class="feature-card reveal reveal-d3">
+                <div class="card-icon">🤝</div>
+                <h3>共谋发展</h3>
+                <p>凝聚企业、村居、群众的多方合力，形成共建共治共享的治理格局</p>
+            </div>
+            <div class="feature-card reveal reveal-d4">
+                <div class="card-icon">🏠</div>
+                <h3>共建家园</h3>
+                <p>凝聚企业、村居、群众合力，形成"共谋发展、共建家园、共享成果"良好氛围</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 10: CLOSING ===== -->
+<section class="slide slide-section" id="slide-10">
+    <div class="slide-content">
+        <div class="section-num reveal reveal-d1">✦</div>
+        <h2 class="reveal reveal-d2" style="font-size:var(--title-size);">锚定"高新引领"</h2>
+        <h2 class="reveal reveal-d3" style="font-size:var(--h2-size); color:var(--swiss-red); margin-top:var(--element-gap);">产城融合 · 绿色发展</h2>
+        <p class="section-sub reveal reveal-d4" style="margin-top:var(--content-gap);">
+            用产业的"筋骨"支撑起发展的"脊梁"<br>
+            用生态的"底色"描绘出未来的"成色"
+        </p>
+        <p class="section-sub reveal reveal-d5" style="margin-top:clamp(1.5rem,3vw,3rem); font-size:var(--body-size); font-weight:600; color:rgba(255,255,255,0.8);">
+            "十五五"的号角已经吹响 · 丰华的答卷正在书写
+        </p>
+    </div>
+    <div class="deco-line"></div>
+</section>
+
+<!-- ===== SLIDE 11: THANK YOU ===== -->
+<section class="slide slide-title" id="slide-11">
+    <div class="slide-content">
+        <div class="accent-bar reveal reveal-d1"></div>
+        <div class="title-block">
+            <div class="title-number">谢谢</div>
+            <h1 class="reveal reveal-d2" style="font-size:var(--title-size);">谢谢大家</h1>
+            <p class="subtitle reveal reveal-d3">宣讲人：刘梦娜 · 丰华街道</p>
+            <p class="speaker reveal reveal-d4" style="text-transform:none; margin-top:clamp(1.5rem,3vw,3rem);">
+                以实干为笔，在丰华热土作答"十五五"
+            </p>
+        </div>
+        <div class="deco-rect reveal reveal-d5"></div>
+    </div>
+</section>
+
+<script>
+(function() {
+    'use strict';
+
+    const slides = document.querySelectorAll('.slide');
+    const navDots = document.getElementById('navDots');
+    const progressBar = document.getElementById('progressBar');
+    let currentSlide = 0;
+    let isScrolling = false;
+    let touchStartY = 0;
+
+    // ---- Build nav dots ----
+    slides.forEach((s, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `跳到第 ${i + 1} 页`);
+        dot.addEventListener('click', () => goToSlide(i));
+        navDots.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+        if (isScrolling || index < 0 || index >= slides.length) return;
+        isScrolling = true;
+        currentSlide = index;
+        slides[index].scrollIntoView({ behavior: 'smooth' });
+        updateUI();
+        setTimeout(() => { isScrolling = false; }, 600);
+    }
+
+    function updateUI() {
+        const dots = navDots.querySelectorAll('.nav-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        const pct = ((currentSlide + 1) / slides.length) * 100;
+        progressBar.style.width = pct + '%';
+
+        // Trigger visibility
+        slides.forEach((s, i) => {
+            s.classList.toggle('visible', i <= currentSlide);
+        });
+    }
+
+    // ---- Intersection Observer ----
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const idx = Array.from(slides).indexOf(entry.target);
+                if (idx >= 0) {
+                    currentSlide = idx;
+                    updateUI();
+                }
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.3 });
+
+    slides.forEach(s => observer.observe(s));
+
+    // ---- Keyboard ----
+    document.addEventListener('keydown', (e) => {
+        if (e.target.closest('[contenteditable]')) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+            e.preventDefault();
+            goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goToSlide(currentSlide - 1);
+        } else if (e.key === 'Home') {
+            e.preventDefault();
+            goToSlide(0);
+        } else if (e.key === 'End') {
+            e.preventDefault();
+            goToSlide(slides.length - 1);
+        }
+    });
+
+    // ---- Mouse Wheel ----
+    document.addEventListener('wheel', (e) => {
+        if (isScrolling) return;
+        if (e.deltaY > 0) goToSlide(currentSlide + 1);
+        else if (e.deltaY < 0) goToSlide(currentSlide - 1);
+    }, { passive: true });
+
+    // ---- Touch / Swipe ----
+    document.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dy) > 40) {
+            if (dy < 0) goToSlide(currentSlide + 1);
+            else goToSlide(currentSlide - 1);
+        }
+    }, { passive: true });
+
+    // ---- Edit Toggle ----
+    const editToggle = document.getElementById('editToggle');
+    const editHotzone = document.getElementById('editHotzone');
+    let editModeActive = false;
+    let hideTimeout = null;
+    let editData = {};
+
+    // Load saved edits
+    try {
+        const saved = localStorage.getItem('fenghua-edit-data');
+        if (saved) editData = JSON.parse(saved);
+    } catch(e) {}
+
+    function showEditToggle() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (!editModeActive) editToggle.classList.add('show');
+    }
+
+    function hideEditToggle() {
+        if (editModeActive) return;
+        hideTimeout = setTimeout(() => {
+            editToggle.classList.remove('show');
+        }, 400);
+    }
+
+    editHotzone.addEventListener('mouseenter', showEditToggle);
+    editHotzone.addEventListener('mouseleave', hideEditToggle);
+    editToggle.addEventListener('mouseenter', showEditToggle);
+    editToggle.addEventListener('mouseleave', hideEditToggle);
+    editHotzone.addEventListener('click', toggleEditMode);
+    editToggle.addEventListener('click', toggleEditMode);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'e' || e.key === 'E') {
+            if (!e.target.closest('[contenteditable]')) {
+                e.preventDefault();
+                toggleEditMode();
+            }
+        }
+    });
+
+    function toggleEditMode() {
+        editModeActive = !editModeActive;
+        editToggle.classList.toggle('active', editModeActive);
+        editToggle.textContent = editModeActive ? '💾 保存' : '✏️ 编辑';
+        if (editModeActive) {
+            editToggle.classList.add('show');
+            document.querySelectorAll('.slide-content-page h2, .slide-content-page .content-body, .slide-title h1, .slide-title .subtitle, .pull-quote, .swiss-list li, .feature-card h3, .feature-card p, .section-sub, .highlight-item .label, .speaker').forEach(el => {
+                el.contentEditable = 'true';
+                el.spellcheck = false;
+                el.style.outline = 'none';
+                el.addEventListener('blur', saveContent);
+            });
+        } else {
+            editToggle.classList.remove('show');
+            document.querySelectorAll('[contenteditable]').forEach(el => {
+                el.contentEditable = 'false';
+                el.removeEventListener('blur', saveContent);
+            });
+            // Save to file
+            exportHTML();
+        }
+    }
+
+    function saveContent(e) {
+        const el = e.target;
+        // Generate unique key
+        const slideEl = el.closest('.slide');
+        if (!slideEl) return;
+        const slideId = slideEl.id;
+        const idx = Array.from(slideEl.querySelectorAll('[contenteditable]')).indexOf(el);
+        editData[slideId + '-' + idx] = el.innerHTML;
+        try { localStorage.setItem('fenghua-edit-data', JSON.stringify(editData)); } catch(e) {}
+    }
+
+    // Restore saved edits
+    function restoreEdits() {
+        slides.forEach(slide => {
+            const slideId = slide.id;
+            const editables = slide.querySelectorAll('[contenteditable]');
+            editables.forEach((el, idx) => {
+                const key = slideId + '-' + idx;
+                if (editData[key]) {
+                    el.innerHTML = editData[key];
+                }
+            });
+        });
+    }
+    restoreEdits();
+
+    function exportHTML() {
+        const clone = document.documentElement.cloneNode(true);
+        // Remove edit UI from clone
+        const cloneHotzone = clone.querySelector('.edit-hotzone');
+        const cloneToggle = clone.querySelector('.edit-toggle');
+        if (cloneHotzone) cloneHotzone.remove();
+        if (cloneToggle) cloneToggle.remove();
+        // Strip contenteditable
+        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+
+        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '丰华宣讲_十五五.html';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // Toggle Edit button shows "export" style
+    // Expose save to window so user can also Ctrl+S
+    window.savePresentation = exportHTML;
+
+    // Ctrl+S to save
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+            e.preventDefault();
+            if (editModeActive) {
+                exportHTML();
+            }
+        }
+    });
+
+    // Init
+    updateUI();
+})();
+</script>
+</body>
+</html>
